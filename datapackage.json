@@ -1,0 +1,203 @@
+{
+  "name": "canada-unemployment-by-province",
+  "title": "Canada unemployment rate by province, monthly since 1976",
+  "description": "Unemployment, employment and participation rates and the labour force for Canada and its ten provinces, every month since January 1976, seasonally adjusted, from Statistics Canada's Labour Force Survey. Ontario, never above the national unemployment rate before 2005, has been above it every month since May 2023; Quebec, usually above it before 2020, has been below it since June 2020. Canada's rate was 6.4% in November 2026.",
+  "keywords": [
+    "canada unemployment rate",
+    "labour force survey",
+    "provinces",
+    "statistics canada",
+    "jobs",
+    "employment rate"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Statistics Canada Open Licence (not CC BY: a comparable attribution licence; CC-BY-4.0 is used only because the catalogue requires a label from a fixed list). Credit: \"Adapted from Statistics Canada, Table 14-10-0287-01. This does not constitute an endorsement by Statistics Canada of this product.\"",
+      "path": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Canada, Table 14-10-0287-01 Labour force characteristics, monthly, seasonally adjusted and trend-cycle",
+      "path": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "lfs": {
+          "minRows": 6700,
+          "key": [
+            "month",
+            "area"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/canada-unemployment-by-province.csv",
+      "name": "lfs",
+      "title": "Labour force characteristics by month and province, seasonally adjusted, since 1976",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Reference month (the survey week is usually the week containing the 15th)."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Canada or one of the ten provinces (the territories are surveyed separately and not included)."
+          },
+          {
+            "name": "unemployment_rate",
+            "type": "number",
+            "description": "Unemployed as a percent of the labour force, seasonally adjusted.",
+            "unit": "percent"
+          },
+          {
+            "name": "participation_rate",
+            "type": "number",
+            "description": "Labour force as a percent of the population aged 15 and over, seasonally adjusted.",
+            "unit": "percent"
+          },
+          {
+            "name": "employment_rate",
+            "type": "number",
+            "description": "Employed as a percent of the population aged 15 and over, seasonally adjusted.",
+            "unit": "percent"
+          },
+          {
+            "name": "labour_force_thousands",
+            "type": "number",
+            "description": "People in the labour force (employed plus unemployed), thousands, seasonally adjusted.",
+            "unit": "thousand persons"
+          },
+          {
+            "name": "employed_thousands",
+            "type": "number",
+            "description": "Employed people, thousands, seasonally adjusted.",
+            "unit": "thousand persons"
+          },
+          {
+            "name": "unemployed_thousands",
+            "type": "number",
+            "description": "Unemployed people, thousands, seasonally adjusted.",
+            "unit": "thousand persons"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "rates",
+      "title": "Ontario and Quebec have swapped places: Ontario's unemployment rate is now above Canada's, Quebec's below",
+      "description": "Unemployment rate, seasonally adjusted, January 1976 to November 2026, for Canada and four provinces (Statistics Canada Labour Force Survey).",
+      "resources": [
+        "lfs"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": {
+              "field": "area",
+              "oneOf": [
+                "Canada",
+                "Newfoundland and Labrador",
+                "Quebec",
+                "Ontario",
+                "Alberta"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.unemployment_rate)",
+            "as": "u"
+          },
+          {
+            "calculate": "toDate(datum.month + '-01')",
+            "as": "d"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.5
+        },
+        "encoding": {
+          "x": {
+            "field": "d",
+            "type": "temporal",
+            "title": null,
+            "scale": {
+              "type": "utc"
+            },
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "u",
+            "type": "quantitative",
+            "title": "Unemployment rate (%)"
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Canada",
+                "Newfoundland and Labrador",
+                "Quebec",
+                "Ontario",
+                "Alberta"
+              ],
+              "range": [
+                "#111827",
+                "#b91c1c",
+                "#2563eb",
+                "#059669",
+                "#9ca3af"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "area",
+              "title": "Area"
+            },
+            {
+              "field": "month",
+              "title": "Month"
+            },
+            {
+              "field": "u",
+              "title": "Rate (%)",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
