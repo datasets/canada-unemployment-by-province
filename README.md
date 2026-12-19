@@ -1,4 +1,4 @@
-Unemployment, employment and participation rates and the labour force for Canada and its ten provinces, every month since January 1976, seasonally adjusted, from Statistics Canada's Labour Force Survey. Ontario, never above the national unemployment rate before 2005, has been above it every month since May 2023; Quebec, usually above it before 2020, has been below it since June 2020. Canada's rate was 6.4% in November 2026.
+Ontario's unemployment rate, never above Canada's before 2005, has been above it every month since May 2023, while Quebec's, above the national rate in nine months out of ten before 2020, has been below it since June 2020. In November 2026 Canada's rate was 6.4%, Ontario's 7.2% and Quebec's 5.3%. Unemployment, employment and participation rates and the labour force for Canada and its ten provinces, every month since January 1976, seasonally adjusted, from Statistics Canada's Labour Force Survey.
 
 Updated monthly (see Upkeep).
 

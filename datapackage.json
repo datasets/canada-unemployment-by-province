@@ -1,7 +1,7 @@
 {
   "name": "canada-unemployment-by-province",
   "title": "Canada unemployment rate by province, monthly since 1976",
-  "description": "Unemployment, employment and participation rates and the labour force for Canada and its ten provinces, every month since January 1976, seasonally adjusted, from Statistics Canada's Labour Force Survey. Ontario, never above the national unemployment rate before 2005, has been above it every month since May 2023; Quebec, usually above it before 2020, has been below it since June 2020. Canada's rate was 6.4% in November 2026.",
+  "description": "Ontario's unemployment rate, never above Canada's before 2005, has been above it every month since May 2023, while Quebec's, above the national rate in nine months out of ten before 2020, has been below it since June 2020. In November 2026 Canada's rate was 6.4%, Ontario's 7.2% and Quebec's 5.3%. Unemployment, employment and participation rates and the labour force for Canada and its ten provinces, every month since January 1976, seasonally adjusted, from Statistics Canada's Labour Force Survey.",
   "keywords": [
     "canada unemployment rate",
     "labour force survey",
@@ -109,7 +109,7 @@
     {
       "name": "rates",
       "title": "Ontario and Quebec have swapped places: Ontario's unemployment rate is now above Canada's, Quebec's below",
-      "description": "Unemployment rate, seasonally adjusted, January 1976 to November 2026, for Canada and four provinces (Statistics Canada Labour Force Survey).",
+      "description": "Unemployment rate, seasonally adjusted, January 1976 to November 2026, for Canada, Ontario and Quebec (Statistics Canada Labour Force Survey).",
       "resources": [
         "lfs"
       ],
@@ -123,10 +123,8 @@
               "field": "area",
               "oneOf": [
                 "Canada",
-                "Newfoundland and Labrador",
-                "Quebec",
                 "Ontario",
-                "Alberta"
+                "Quebec"
               ]
             }
           },
@@ -141,7 +139,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 1.5
+          "strokeWidth": 1.6
         },
         "encoding": {
           "x": {
@@ -167,17 +165,13 @@
             "scale": {
               "domain": [
                 "Canada",
-                "Newfoundland and Labrador",
-                "Quebec",
                 "Ontario",
-                "Alberta"
+                "Quebec"
               ],
               "range": [
                 "#111827",
-                "#b91c1c",
                 "#2563eb",
-                "#059669",
-                "#9ca3af"
+                "#d97706"
               ]
             }
           },
