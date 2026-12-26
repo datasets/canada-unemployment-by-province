@@ -173,6 +173,9 @@
                 "#2563eb",
                 "#d97706"
               ]
+            },
+            "legend": {
+              "orient": "bottom"
             }
           },
           "tooltip": [
